@@ -26,6 +26,7 @@ const Header1 = () => {
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
     { name: "Itinerary", path: "/itinerary" },
+    { name: "Vehicle Rentals", path: "/north-india-vehicle-rentals" },
     { name: "Testimonials", path: "/testimonials" },
     { name: "Contact", path: "/contact" },
   ];

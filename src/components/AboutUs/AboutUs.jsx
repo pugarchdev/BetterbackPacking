@@ -47,6 +47,14 @@ const teamMembers = [
   },
 ];
 
+const getInitials = (name) =>
+  name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
 const TeamCard = ({ member, idx }) => {
   const colSpanClass =
     idx === 3
@@ -58,43 +66,42 @@ const TeamCard = ({ member, idx }) => {
   return (
     <motion.div
       key={member.name}
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: idx * 0.1, duration: 0.5 }}
-      className={`group relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 bg-white border border-slate-200/80 flex flex-col justify-between ${colSpanClass}`}
+      transition={{ delay: idx * 0.08, duration: 0.45 }}
+      className={`group relative rounded-3xl p-6 sm:p-7 bg-white border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-orange-200/90 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-5 overflow-hidden ${colSpanClass}`}
     >
-      {/* Portrait */}
-      <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-100">
-        <img
-          src={member.image}
-          alt={member.name}
-          width="400"
-          height="500"
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+      {/* Subtle top gradient accent */}
+      <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-400 opacity-80 group-hover:opacity-100 transition-opacity" />
 
-        {/* Role Badge */}
-        <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-slate-800 text-[11px] font-bold shadow-xs">
-          {member.badge}
-        </span>
+      <div className="space-y-4">
+        {/* Top Row: Initials Monogram + Role Badge */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 text-white flex items-center justify-center font-extrabold text-base tracking-tight shadow-md shadow-orange-500/20 shrink-0 group-hover:scale-105 transition-transform">
+            {getInitials(member.name)}
+          </div>
 
-        {/* Floating Name on Photo */}
-        <div className="absolute bottom-3 left-4 right-4 text-white">
-          <h4 className="text-lg font-bold">{member.name}</h4>
-          <p className="text-xs text-orange-300 font-semibold">{member.role}</p>
+          <span className="px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200/80 text-[11px] font-bold">
+            {member.badge}
+          </span>
+        </div>
+
+        {/* Name & Role */}
+        <div>
+          <h4 className="text-lg font-extrabold text-slate-900 group-hover:text-orange-600 transition-colors">
+            {member.name}
+          </h4>
+          <p className="text-xs font-semibold text-orange-600 mt-0.5">
+            {member.role}
+          </p>
         </div>
       </div>
 
       {/* Bio Description */}
-      <div className="p-4 sm:p-5 bg-white flex flex-col grow justify-between">
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          {member.description}
-        </p>
-      </div>
+      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-4 border-t border-slate-100">
+        {member.description}
+      </p>
     </motion.div>
   );
 };

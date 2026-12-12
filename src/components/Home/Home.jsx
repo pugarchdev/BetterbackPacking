@@ -19,6 +19,8 @@ import { Helmet } from "react-helmet";
 import TravelItineraryDetail from "../../pages/Itinerary_details_page/TravelItineraryDetail";
 import AboutUs from "../AboutUs/AboutUs";
 import TestimonialsPage from "../../pages/TestimonialsPage/TestimonialsPage";
+import PrivacyPolicyPage from "../../pages/PrivacyPolicyPage/PrivacyPolicyPage";
+import NorthIndiaVehicleRentalsPage from "../../pages/NorthIndiaVehicleRentalsPage/NorthIndiaVehicleRentalsPage";
 import WhatsAppButton from "../WhatsAppButton/WhatsAppButton";
 import VisitorTracker from "../VisitorTracker/VisitorTracker";
 
@@ -213,6 +215,73 @@ function Home() {
               </Helmet>
               <Header1 />
               <AboutUsPage />
+            </>
+          }
+        />
+        {/* Privacy Policy & Terms Route */}
+        <Route
+          path="/privacy-policy"
+          element={
+            <>
+              <Helmet>
+                <title>Policies & Terms | Better Backpacking India</title>
+                <meta
+                  name="description"
+                  content="Read Better Backpacking India's privacy policy, booking terms, cancellation and refund policy, and travel conditions."
+                />
+                <link rel="canonical" href="https://www.betterbackpackingindia.com/privacy-policy" />
+                <meta
+                  property="og:title"
+                  content="Policies & Terms | Better Backpacking India"
+                />
+                <meta
+                  property="og:description"
+                  content="Read Better Backpacking India's privacy policy, booking terms, cancellation and refund policy, and travel conditions."
+                />
+                <meta property="og:url" content="https://www.betterbackpackingindia.com/privacy-policy" />
+                <meta property="og:image" content="https://www.betterbackpackingindia.com/assest/logo.webp" />
+                <meta name="twitter:card" content="summary_large_image" />
+              </Helmet>
+              <Header1 />
+              <PrivacyPolicyPage />
+            </>
+          }
+        />
+        {/* North India Taxi & Vehicle Rentals Route */}
+        <Route
+          path="/north-india-vehicle-rentals"
+          element={
+            <>
+              <Helmet>
+                <title>North India Taxi &amp; Vehicle Rentals | Better Backpacking India</title>
+                <meta
+                  name="description"
+                  content="Planning a trip to Himachal, Uttarakhand or other North India destinations? Book Sedans, SUVs, Innova and Tempo Travellers with experienced drivers."
+                />
+                <link
+                  rel="canonical"
+                  href="https://www.betterbackpackingindia.com/north-india-vehicle-rentals/"
+                />
+                <meta
+                  property="og:title"
+                  content="North India Taxi & Vehicle Rentals | Better Backpacking India"
+                />
+                <meta
+                  property="og:description"
+                  content="Book comfortable Sedans, SUVs, Innova and Tempo Travellers for family holidays, group tours and multi-city North India journeys."
+                />
+                <meta
+                  property="og:url"
+                  content="https://www.betterbackpackingindia.com/north-india-vehicle-rentals/"
+                />
+                <meta
+                  property="og:image"
+                  content="https://www.betterbackpackingindia.com/assest/transport/1.webp"
+                />
+                <meta name="twitter:card" content="summary_large_image" />
+              </Helmet>
+              <Header1 />
+              <NorthIndiaVehicleRentalsPage />
             </>
           }
         />

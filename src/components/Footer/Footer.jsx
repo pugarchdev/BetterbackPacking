@@ -24,8 +24,10 @@ const Footer = () => {
     { name: "Home", path: "/" },
     { name: "About Us", path: "/about" },
     { name: "Explore Itineraries", path: "/itinerary" },
+    { name: "Vehicle Rentals", path: "/north-india-vehicle-rentals" },
     { name: "Traveler Reviews", path: "/testimonials" },
     { name: "Contact & Consultation", path: "/contact" },
+    { name: "Privacy & Policies", path: "/privacy-policy" },
   ];
 
   const featuredTrails = [
