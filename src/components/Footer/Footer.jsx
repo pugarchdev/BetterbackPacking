@@ -27,7 +27,7 @@ const Footer = () => {
     { name: "Vehicle Rentals", path: "/north-india-vehicle-rentals" },
     { name: "Traveler Reviews", path: "/testimonials" },
     { name: "Contact & Consultation", path: "/contact" },
-    { name: "Privacy & Policies", path: "/privacy-policy" },
+    { name: "Privacy Policy & Terms", path: "/privacy-policy" },
   ];
 
   const featuredTrails = [
@@ -64,7 +64,7 @@ const Footer = () => {
   return (
     <footer className="bg-[#FFF5EE] text-slate-800 border-t border-orange-100/80 pt-16 pb-8 transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        
+
         {/* Trust & Ethics Badge Strip */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pb-12 mb-12 border-b border-orange-200/50">
           <div className="flex items-center gap-2.5">
@@ -110,7 +110,7 @@ const Footer = () => {
 
         {/* 4-Column Main Footer Content */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12">
-          
+
           {/* Column 1: Brand & Philosophy (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
             <Link to="/" className="inline-block focus:outline-none">
